@@ -1,0 +1,27 @@
+[package]
+name    = "mlp_poseidon"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "mlp_poseidon"
+path = "src/main.rs"
+
+[[bin]]
+name = "poseidon_test"
+path = "poseidon_winterfell.rs"
+
+[[bin]]
+name = "poseidon_standalone"
+path = "src/poseidon_standalone.rs"
+
+[dependencies]
+winterfell    = { version = "0.13.1", features = ["concurrent"] }
+winter-crypto = "0.13"
+winter-utils  = "0.13"
+
+[profile.release]
+opt-level = 3
+
+[profile.dev]
+opt-level = 1   
